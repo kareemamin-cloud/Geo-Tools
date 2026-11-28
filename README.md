@@ -1,1 +1,147 @@
-# Geo-Tools
+# Free geology and mineral-exploration tools
+
+A working list of free / open-source tools that are actually useful for exploration and mine geology: QGIS plugins, Python packages and desktop apps. Every entry links to the project's own source or download page, and each keeps its author's license.
+
+Nothing here is a copy of someone else's code. Install from the source so you get updates and the author keeps the credit.
+
+Collected November 2026. Versions move fast, so check each project's releases page before you install.
+
+## Start here (the short version)
+
+1. Install **QGIS** (free, https://qgis.org) if you have not already.
+2. In QGIS: **Plugins > Manage and Install Plugins**, then search for **Isoliner3D**, **Groundwork** and **SGTool**.
+3. For 3D work with drillholes, geochemistry and drill planning, install **GeoStrix**.
+
+---
+
+## QGIS plugins
+
+### Isoliner3D
+Standalone 3D viewer for geological surfaces and bodies, independent of QGIS's built-in 3D map. Renders rasters as mesh surfaces, builds watertight bed bodies from multiband grids, draws boreholes as stems with labels, shows section planes with traces, and displays polyhedra / TIN / MultiPolygon Z bodies. Also ships 35 Processing tools: thickness, volume and reserves from a bed grid plus a bench report (ore, waste, metal, margin), 3D interpolation by kriging and multilevel B-splines, drillhole traces from downhole surveys by minimum curvature, sample intervals and length-weighted composites, block models from Micromine / Datamine / Surpac, and more.
+
+- License: GPL-2.0-or-later
+- Install: QGIS Plugin Repository, search "Isoliner3D" (https://plugins.qgis.org/plugins/isoliner3d/)
+- Source: https://github.com/Valery35/qgis-isoliner3d
+- Author: Inform++ LLC, Valery Hronusov
+
+### Groundwork (formerly Geophysics Workbench)
+Puts geophysical profiles where they belong: on the map, next to the boreholes and the geology. Sections as a panel under the map, crossing lines marked, interpretation kept as ordinary QGIS layers, report plates in the QGIS layout, and everything visible in the 3D view. Works with resistivity (ERT) and seismic refraction (P-wave velocity models, read from Refrapy and pyGIMLi), and reads well logs from LAS files. GPR and seismic reflection are planned.
+
+- License: GPL-2.0
+- Requirements: QGIS 4.2+
+- Install: download the release ZIP from https://github.com/SebBenJamin/groundwork-qgis/releases, then in QGIS: Plugins > Install from ZIP
+- Source: https://github.com/SebBenJamin/groundwork-qgis
+- Author: Paul-Benjamin Riedel
+
+### SGTool
+Simple potential-field processing: FFT grid filters (RTP, 1VD, band pass, analytic signal, upward continuation, worms), apparent susceptibility and density grids, Henkel plots, and histograms of apparent and measured petrophysics. Built for gravity and magnetic grids and radiometrics.
+
+- License: MIT
+- Install: QGIS Plugin Repository, search "SGTool" (https://plugins.qgis.org/plugins/sgtool/)
+- Source: https://github.com/swaxi/SGTool
+- Author: Mark Jessell
+
+### tomofast-x-q
+QGIS helper plugin for the Tomofast-x gravity and magnetic inversion code: set up and run inversions from inside QGIS instead of hand-editing parameter files.
+
+- License: MIT
+- Get it: https://github.com/TOMOFAST/tomofast-x-q (see its README for the install steps)
+- Needs Tomofast-x itself, below
+
+---
+
+## Drillhole data and resource estimation
+
+### Orebit GeoSuite
+Drillhole preparation, assay EDA and resource estimation, offline in the browser. Workflow is Core (drillhole database prep) then Assay (statistics and EDA) then Resource. Runs locally with no server.
+
+- License: GPL-3.0-only
+- Get it: https://github.com/ghoziankarami/geosuite
+- Author: Ghozian Karami / Orebit
+
+### Baselode Darkmine
+Python and JavaScript toolkit for drillhole data: import, desurveying and 3D views. Useful as a library when you want to script drillhole handling instead of clicking through software.
+
+- License: GPL-3.0-or-later
+- Get it: https://github.com/darkmine-oss/baselode
+
+### GEOVALID
+Windows application for drillhole database validation: collar to survey to intervals, with checks for duplicates, overlaps, gaps and coverage. Built by an exploration consultant for exploration teams.
+
+- License / price: not stated publicly, and no public download link found
+- Contact the author for a build: Ali Alinaghi (https://www.linkedin.com/in/alialinaghi72)
+- Post describing it: https://www.linkedin.com/posts/alialinaghi72_mineralexploration-resourceestimation-activity-7497958422269763584-EFdM
+
+---
+
+## 3D modelling and exploration software
+
+### GeoStrix
+Free 3D software for mineral exploration on Windows: drillholes with desurveying, geochemistry, geophysics, drill planning. Reads Excel / CSV / shapefile / GeoPackage / GeoTIFF, and exports the whole project to Google Earth. The installer includes the Python engine used for implicit modelling and inversions, and it updates itself.
+
+- License: MIT
+- Site: https://geostrix.com/
+- Source: https://github.com/Matt-Mendes-ai/geostrix
+- Author: Matt Mendes
+
+### GemPy
+Python library for implicit 3D structural geological modelling, with uncertainty analysis. The standard open-source option when you want to build a 3D model from surfaces, orientations and stratigraphic pile, and script it.
+
+- License: EUPL-1.2
+- Get it: https://github.com/gempy-project/gempy
+
+---
+
+## Remote sensing, mapping and geophysics extras
+
+### pyGeoMapper
+Python package that turns satellite imagery and DEMs into first-pass geological maps, cross-sections and 3D block models, plus surface-change detection (difference of DEMs) and terrain complexity measures. Ships five notebooks that walk through every module on public data.
+
+- License: AGPL-3.0-or-later
+- Install: `pip install pygeomapper`
+- Source: https://github.com/GeoLarryLai/pyGeoMapper
+- Docs: https://www.geolarrylai.com/projects/pyGeoMapper/
+- Author: Larry Syu-Heng Lai
+
+### Tomofast-x
+Gravity and magnetic inversion in parallel, with petrophysical constraints. The heavy lifting behind tomofast-x-q. Needs a Linux or WSL build with MPI.
+
+- License: MIT
+- Source: https://github.com/TOMOFAST/Tomofast-x
+- Manual: https://github.com/TOMOFAST/Tomofast-manual
+
+### Refrapy
+Program for seismic refraction data processing (picking, travel-time inversion). Groundwork reads the velocity models it produces.
+
+- License: MIT
+- Source: https://github.com/AlgoSismos/Refrapy
+
+### geoapps (Mira Geoscience)
+Open-source Python notebook apps for geophysical inversion and interpretation, running on Geoscience ANALYST.
+
+- License: MIT
+- Source: https://github.com/MiraGeoscience/geoapps
+
+### Eigenform GeoCluster research harness
+Research agent for exploration data: cleans assays, clusters geochemistry, ranks anomalies and reads reports.
+
+- License: Apache-2.0
+- Source: https://github.com/EigenformAI/geocluster-research-harness
+
+---
+
+## Catalogs and curated lists
+
+Worth bookmarking: these keep growing and are the fastest way to find a tool for a specific job.
+
+- **XploraHub, open-source exploration and mining tools**: https://xplorahub.com/open-source (tools by listed companies, curated lists, and 75 public data portals in 11 countries)
+- **Awesome Mineral Exploration**: https://github.com/XploraHub/awesome-mineral-exploration (geophysical inversion, drillholes, prospectivity mapping, geochemistry, remote sensing, drones and point clouds)
+- **Awesome Open Geoscience**: https://github.com/softwareunderground/awesome-open-geoscience
+
+---
+
+## Notes on licenses
+
+- **MIT, Apache-2.0, EUPL-1.2**: permissive. Use them at work, modify them, ship the results. Apache-2.0 adds a patent grant and requires keeping the notices.
+- **GPL-2.0, GPL-3.0, AGPL-3.0**: copyleft. Using them internally is fine. If you distribute a modified version (or, for AGPL, run it as a network service), you have to publish your changes under the same license. Do not paste GPL code into a closed product.
+- This repository only contains links and notes. The code stays with its authors.
