@@ -162,6 +162,27 @@ Each entry was checked on its GitHub page on 28 Nov 2026: licence as shown by Gi
 
 ---
 
+## GIS, geochemistry and ground radar (added 28 Nov 2026)
+
+Checked on GitHub on 28 Nov 2026: licence as shown by GitHub, not archived, pushed to within the last 12 months.
+
+### GIS and mapping
+- **QGIS**: The free desktop GIS behind most of the plugins above. License: GPL-2.0. https://github.com/qgis/QGIS (install from https://qgis.org)
+- **GeoPandas**: Python tools for geographic data: read shapefiles and GeoPackages, join, buffer, project, export. License: BSD-3-Clause. https://github.com/geopandas/geopandas
+- **WhiteboxTools**: Geospatial analysis platform with 500+ tools for terrain, hydrology and LiDAR. License: MIT. https://github.com/jblindsay/whitebox-tools
+- **PyGMT**: Python interface to the Generic Mapping Tools, for publication-quality geoscience maps and grids. License: BSD-3-Clause. https://github.com/GenericMappingTools/pygmt
+
+### Geochemistry and modelling
+- **pyrolite**: Tools for geochemical data: compositional transforms, normalisation, classification diagrams. License: MIT. https://github.com/morganjwilliams/pyrolite
+- **GemGIS**: Spatial data processing for geomodelling: prepares maps, boreholes and DEMs as input for GemPy. License: LGPL-3.0. https://github.com/cgre-aachen/gemgis
+
+### Geophysics
+- **gprMax**: Simulates electromagnetic wave propagation, mainly for ground-penetrating radar. License: GPL-3.0. https://github.com/gprMax/gprMax
+
+Gap: no actively maintained, clearly licensed open-source mining-engineering repo (pit design, scheduling) passed these checks yet.
+
+---
+
 ## Notes on licenses
 
 - **MIT, Apache-2.0, EUPL-1.2**: permissive. Use them at work, modify them, ship the results. Apache-2.0 adds a patent grant and requires keeping the notices.
