@@ -140,6 +140,28 @@ Worth bookmarking: these keep growing and are the fastest way to find a tool for
 
 ---
 
+## More open-source repositories (added 28 Nov 2026)
+
+Each entry was checked on its GitHub page on 28 Nov 2026: licence as shown by GitHub, not archived, and pushed to within the last few weeks.
+
+### Mira Geoscience stack
+- **geoapps**: Python notebook apps for geophysical inversion and interpretation, built on Mira Geoscience's open code and the geoh5 format. Conda install, see its README. License: MIT. https://github.com/MiraGeoscience/geoapps
+- **geoh5py**: Python API for geoh5, an open file format for geoscientific data (drillholes, surveys, models). Lets you script what geoapps and Geoscience ANALYST read and write. License: LGPL-3.0. https://github.com/MiraGeoscience/geoh5py
+- **geoapps-utils**: Utility functions shared by the Mira applications. Small, mostly useful if you build on geoapps. License: MIT. https://github.com/MiraGeoscience/geoapps-utils
+
+### Geophysics
+- **SimPEG**: Simulation and parameter estimation in geophysics. Gradient-based forward modelling and inversion for gravity, magnetics, EM and DC resistivity. License: MIT. https://github.com/simpeg/simpeg
+- **pyGIMLi**: Geophysical inversion and modelling library, strong on ERT and seismic refraction. License: Apache-2.0 (stated in its README). https://github.com/gimli-org/gimli
+- **Harmonica**: Forward modelling, inversion and processing of gravity and magnetic data. License: BSD-3-Clause. https://github.com/fatiando/harmonica
+
+### 3D modelling, statistics and data
+- **LoopStructural**: Open-source 3D structural geological modelling library. License: MIT. https://github.com/Loop3D/LoopStructural
+- **GSTools**: Geostatistical toolbox: variogram estimation, covariance models, kriging, random fields. License: LGPL-3.0. https://github.com/GeoStat-Framework/GSTools
+- **lasio**: Read and write well-log data in LAS files with Python. License: MIT. https://github.com/kinverarity1/lasio
+- **PyVista**: 3D visualisation and mesh analysis, handy for drillholes and block models. License: MIT. https://github.com/pyvista/pyvista
+
+---
+
 ## Notes on licenses
 
 - **MIT, Apache-2.0, EUPL-1.2**: permissive. Use them at work, modify them, ship the results. Apache-2.0 adds a patent grant and requires keeping the notices.
