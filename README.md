@@ -183,6 +183,15 @@ Gap: no actively maintained, clearly licensed open-source mining-engineering rep
 
 ---
 
+## Found on LinkedIn: mining and field tools (added 28 Nov 2026)
+
+Both repos were seen in LinkedIn posts and then checked on GitHub on 28 Nov 2026: licence as shown by GitHub, not archived, recent push.
+
+- **Incline Design**: Free open-source mine design and planning package for mining engineers, geologists and surveyors (mine design, geological modelling, geospatial data). Young project, started Aug 2026, so expect rough edges. License: MIT. https://github.com/Incline-Developers/Incline-Design (site: https://inclinedesign.net)
+- **segmenteverygrain**: SAM-based model that finds grains in photos and measures their size and shape. Useful for core, thin-section and outcrop images. License: Apache-2.0. https://github.com/zsylvester/segmenteverygrain
+
+---
+
 ## Notes on licenses
 
 - **MIT, Apache-2.0, EUPL-1.2**: permissive. Use them at work, modify them, ship the results. Apache-2.0 adds a patent grant and requires keeping the notices.
