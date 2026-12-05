@@ -199,3 +199,6 @@ Both repos were seen in LinkedIn posts and then checked on GitHub on 28 Nov 2026
 - **MIT, Apache-2.0, EUPL-1.2**: permissive. Use them at work, modify them, ship the results. Apache-2.0 adds a patent grant and requires keeping the notices.
 - **GPL-2.0, GPL-3.0, AGPL-3.0**: copyleft. Using them internally is fine. If you distribute a modified version (or, for AGPL, run it as a network service), you have to publish your changes under the same license. Do not paste GPL code into a closed product.
 - This repository only contains links and notes. The code stays with its authors.
+
+
+> **Linko scan (batch 1, 6 Dec 2026)** - 25 curated items (10 open-source tools, 5 open-data sources, 5 references/methods, 5 licensed field photos) plus 12 build ideas and 10 interface patterns worth copying. Full list, licences and credits: [LINKO_SCAN.md](LINKO_SCAN.md).
