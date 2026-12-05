@@ -138,6 +138,7 @@ Worth bookmarking: these keep growing and are the fastest way to find a tool for
 - **Awesome Mineral Exploration**: https://github.com/XploraHub/awesome-mineral-exploration (geophysical inversion, drillholes, prospectivity mapping, geochemistry, remote sensing, drones and point clouds)
 - **Awesome Open Geoscience**: https://github.com/softwareunderground/awesome-open-geoscience
 - **Geoscience data portals (XploraHub)**: Catalogue of 76 government geoscience data portals for mineral exploration (Australia, Canada, USA, UK/Ireland, Sweden, Finland, Norway, Greenland, Saudi Arabia, India). For each portal: what it holds, how to get the data, the licence, what to watch out for and when it was last checked. Also ships portals.csv, endpoints.csv and ready-made QGIS WMS/WFS connection files. License: data CC BY 4.0, code MIT (the portals themselves have their own licences, check each one). https://github.com/XploraHub/geoscience-data-portals
+- **GeoKniga**: Free, non-commercial Russian geological portal and library. Downloadable books and textbooks on geology, mineralogy, petrography, structural geology, geochemistry, ore geology and palaeontology, plus geological maps and lecture material. No registration needed to read or download. Mostly in Russian. Won the 2016 award of the Russian Geological Society (ROSGEO). Rights: materials are posted for reference and stay with their owners, so check each item before reuse. https://www.geokniga.org/
 
 ---
 
