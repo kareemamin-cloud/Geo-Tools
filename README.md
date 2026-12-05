@@ -137,6 +137,7 @@ Worth bookmarking: these keep growing and are the fastest way to find a tool for
 - **XploraHub, open-source exploration and mining tools**: https://xplorahub.com/open-source (tools by listed companies, curated lists, and 75 public data portals in 11 countries)
 - **Awesome Mineral Exploration**: https://github.com/XploraHub/awesome-mineral-exploration (geophysical inversion, drillholes, prospectivity mapping, geochemistry, remote sensing, drones and point clouds)
 - **Awesome Open Geoscience**: https://github.com/softwareunderground/awesome-open-geoscience
+- **Geoscience data portals (XploraHub)**: Catalogue of 76 government geoscience data portals for mineral exploration (Australia, Canada, USA, UK/Ireland, Sweden, Finland, Norway, Greenland, Saudi Arabia, India). For each portal: what it holds, how to get the data, the licence, what to watch out for and when it was last checked. Also ships portals.csv, endpoints.csv and ready-made QGIS WMS/WFS connection files. License: data CC BY 4.0, code MIT (the portals themselves have their own licences, check each one). https://github.com/XploraHub/geoscience-data-portals
 
 ---
 
