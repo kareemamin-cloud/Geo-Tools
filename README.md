@@ -194,6 +194,14 @@ Both repos were seen in LinkedIn posts and then checked on GitHub on 28 Nov 2026
 
 ---
 
+## Machine-checked maths behind our code (added 7 Dec 2026)
+
+**Formal Papers** by Google DeepMind: research mathematics and computer science re-written in Lean 4, where the proof checker verifies every step. The papers sit in repositories sharded by publication period, the shared definitions and theorems sit in PaperLib. Apache-2.0. https://github.com/google-deepmind/formal-papers
+
+We do not run Lean. What we take is the statement: admissible variograms, ordinary kriging as the best linear unbiased predictor, nonsingular RBF interpolation, and error bounds in terms of data spacing. The mapping from each result to the part of our modelling code it backs, with the exact theorem names and the limits of each one, is in [formal-papers.md](formal-papers.md). `check_formal_papers.py` verifies those citations against the live repository: module present, declaration present, no `sorry`, no unproved megatheorem axiom.
+
+---
+
 ## Notes on licenses
 
 - **MIT, Apache-2.0, EUPL-1.2**: permissive. Use them at work, modify them, ship the results. Apache-2.0 adds a patent grant and requires keeping the notices.
