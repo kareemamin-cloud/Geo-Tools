@@ -210,3 +210,9 @@ We do not run Lean. What we take is the statement: admissible variograms, ordina
 
 
 > **Linko scan (batch 1, 6 Dec 2026)** - 25 curated items (10 open-source tools, 5 open-data sources, 5 references/methods, 5 licensed field photos) plus 12 build ideas and 10 interface patterns worth copying. Full list, licences and credits: [LINKO_SCAN.md](LINKO_SCAN.md).
+
+---
+
+## Surface delivery gate (added 7 Dec 2026)
+
+`surface_guards.py` is the gate before any surface delivery: it takes the contact points a surface was fitted to and prints one row per surface for five numbers (reproduction of its own points, crossings with the surface below, overshoot of the data range, TV against a linear interpolant of the same points, and how far the surface moves when one point is removed), exiting non-zero if any check fails. The limits are criteria, not measurements: zero crossings, overshoot at most 5% of the data range, reproduction within 1e-6 m, and TV at most 1.25x the linear interpolant (the one number that is an opinion); drop-one sensitivity is reported, not judged. The condition number is deliberately not a check: on the six Castle Hill contact surfaces it read 4e22-8e23 while the fit still reproduced its own points to 0.000 m, so a gate on cond would reject good surfaces and pass inverted ones.
