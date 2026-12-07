@@ -84,6 +84,7 @@ LIMITS = {
 }
 # reported, not judged: how far the surface moves when one point is removed
 DROP_ONE_REPORTED_ONLY = True
+VERSION = "2"
 GRID = 81          # cells per side for the surface sweep
 FAR_FIELD = 500.0  # metres from the removed point that counts as "far away"
 
@@ -186,9 +187,16 @@ def check_surface(P, below=None, limits=LIMITS):
     drop_max = float(np.max(moves)) if moves else float("nan")
     far_max = float(np.max(far)) if far else float("nan")
 
-    # 2 crossings with the surface below, over the window they share
-    cross_pct = cross_min = float("nan")
-    if below is not None and len(below) >= 3:
+    # 2 crossings with the surface below, over the window they share.
+    # None means "not computed" and is never reported as a pass: either the check does
+    # not apply (this is the bottom surface, there is nothing below it) or it could not
+    # be run (no common map window, fewer than 3 points below).
+    cross_pct = cross_min = None
+    if below is None:
+        cross_note = "n/a: bottom surface, nothing below it"
+    elif len(below) < 3:
+        cross_note = f"not computed: {len(below)} points in the surface below"
+    else:
         Pb = below
         x0, x1 = max(P[:, 0].min(), Pb[:, 0].min()), min(P[:, 0].max(), Pb[:, 0].max())
         y0, y1 = max(P[:, 1].min(), Pb[:, 1].min()), min(P[:, 1].max(), Pb[:, 1].max())
@@ -200,19 +208,26 @@ def check_surface(P, below=None, limits=LIMITS):
             gap = Zu - Zb
             cross_pct = 100.0 * float((gap < 0).mean())
             cross_min = float(gap.min())
+            cross_note = ""
+        else:
+            cross_note = "not computed: the two surfaces share no map window"
 
     checks = {
         "reproduce": repro <= limits["repro_abs"],
-        "crossings": not (cross_pct > limits["cross_pct"]),
         "overshoot": (over <= limits["over_rel"] * zr) and (under <= limits["under_rel"] * zr),
-        "tv": tv_ratio <= limits["tv_ratio"],
+        "tv": (tv_ratio == tv_ratio) and tv_ratio <= limits["tv_ratio"],   # nan never passes
     }
+    if cross_pct is None:
+        if below is not None:                      # it applies but could not be run
+            checks["crossings"] = False
+    else:
+        checks["crossings"] = cross_pct <= limits["cross_pct"]
     return {
         "n": n, "zrange": zr, "repro": repro, "over": over, "under": under, "hull_pct": 100 * float(hull.mean()),
         "over_pct": 100 * over / zr, "under_pct": 100 * under / zr,
         "tv_ratio": tv_ratio, "drop_med_pct": 100 * drop_med / zr,
         "drop_max_pct": 100 * drop_max / zr, "far_max": far_max,
-        "cross_pct": cross_pct, "cross_min": cross_min,
+        "cross_pct": cross_pct, "cross_min": cross_min, "cross_note": cross_note,
         "failed": [k for k, ok in checks.items() if not ok],
     }
 
@@ -246,6 +261,10 @@ def report(surfaces, order=None, limits=LIMITS):
     missing = [n for n in names if n not in surfaces]
     if missing:
         raise SystemExit(f"order names not in the file: {missing}")
+    print(f"surface_guards.py v{VERSION} - crossings 0% | overshoot 5% of range | "
+          f"reproduction {limits['repro_abs']:g} m | TV {limits['tv_ratio']}x linear | "
+          f"drop-one reported only")
+    print()
     print(f'{"surface":24s} {"n":>2s} {"repro m":>9s} {"cross %":>7s} {"cross min":>9s} '
           f'{"over m":>7s} {"over %":>6s} {"under m":>7s} {"under %":>7s} {"TV":>5s} '
           f'{"drop med%":>9s} {"drop max%":>9s} {"far m":>6s}  status')
@@ -258,12 +277,19 @@ def report(surfaces, order=None, limits=LIMITS):
         below = surfaces[names[i + 1]] if i + 1 < len(names) else None
         r = check_surface(P, below, limits)
         status = "PASS" if not r["failed"] else "FAIL " + ",".join(r["failed"])
+        if r["cross_note"].startswith("n/a"):
+            status += "  (" + r["cross_note"] + ")"
+        elif r["cross_note"]:
+            status += "  (" + r["cross_note"] + ")"
         bad += 1 if r["failed"] else 0
-        print(f'{name[:24]:24s} {r["n"]:2d} {r["repro"]:9.3f} {r["cross_pct"]:7.1f} {r["cross_min"]:9.1f} '
+        cross = "n/a" if r["cross_pct"] is None else f'{r["cross_pct"]:7.1f}'
+        cmin = "  -    " if r["cross_min"] is None else f'{r["cross_min"]:9.1f}'
+        print(f'{name[:24]:24s} {r["n"]:2d} {r["repro"]:9.3f} {cross:>7s} {cmin:>9s} '
               f'{r["over"]:7.1f} {r["over_pct"]:6.1f} {r["under"]:7.1f} {r["under_pct"]:7.1f} '
               f'{r["tv_ratio"]:5.2f} {r["drop_med_pct"]:9.1f} {r["drop_max_pct"]:9.1f} {r["far_max"]:6.0f}  {status}')
     print()
     print(f"{bad} of {len(names)} surfaces failed. cond is deliberately not a check: see the header.")
+    print(f"EXIT {1 if bad else 0}")
     return 1 if bad else 0
 
 
@@ -300,6 +326,48 @@ def self_test():
     r3 = check_surface(top, below=low)
     assert r3["cross_pct"] > 0, r3
     print(f'{"ok  " if r3["cross_pct"] > 0 else "FAIL"} crossing: cells crossed %        got {r3["cross_pct"]:10.1f} want >0')
+
+    # The gate's own exit code: a point set that must fail has to come back with 1.
+    # Without this, a broken exit path is invisible until something ships on it.
+    import os, subprocess, tempfile
+
+    def run_cli(rows):
+        with tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False, newline="") as fh:
+            fh.write("surface,x,y,z\n")
+            for r in rows:
+                fh.write(",".join(str(v) for v in r) + "\n")
+            path = fh.name
+        try:
+            p = subprocess.run([sys.executable, __file__, path], capture_output=True, text=True)
+            return p.returncode, p.stdout + p.stderr
+        finally:
+            os.unlink(path)
+
+    crossing = [("A", float(x), float(y), 200.0) for x, y in xy] + \
+               [("B", float(x) + 1.0, float(y), 150.0 + 100 * (x > 500)) for x, y in xy]
+    rc, out = run_cli(crossing)
+    good = rc == 1 and "FAIL" in out
+    ok &= good
+    print(f'{"ok  " if good else "FAIL"} failing set: exit code            got {rc:10d} want        1')
+
+    clean = [("A", float(x), float(y), 200.0) for x, y in xy] + \
+            [("B", float(x) + 1.0, float(y), 100.0) for x, y in xy]
+    rc2, out2 = run_cli(clean)
+    good2 = rc2 == 0 and "FAIL" not in out2
+    ok &= good2
+    print(f'{"ok  " if good2 else "FAIL"} clean set: exit code              got {rc2:10d} want        0')
+
+    good3 = "n/a" in out2 and "nan" not in out2.lower()
+    ok &= good3
+    print(f'{"ok  " if good3 else "FAIL"} bottom surface reported             got {"n/a" if "n/a" in out2 else "something else":>10s} want      n/a, no nan')
+
+    # a check that cannot be run must fail the gate, not pass it silently
+    apart = [("A", float(x), float(y), 200.0) for x, y in xy] + \
+            [("B", float(x) + 50000.0, float(y), 100.0) for x, y in xy]
+    rc4, out4 = run_cli(apart)
+    good4 = rc4 == 1 and "not computed" in out4
+    ok &= good4
+    print(f'{"ok  " if good4 else "FAIL"} no common window: exit code      got {rc4:10d} want        1')
 
     print()
     print("self-test passed" if ok else "self-test FAILED")
