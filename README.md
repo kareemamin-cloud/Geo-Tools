@@ -85,9 +85,10 @@ Free 3D software for mineral exploration on Windows: drillholes with desurveying
 - Author: Matt Mendes
 
 ### GemPy
-Python library for implicit 3D structural geological modelling, with uncertainty analysis. The standard open-source option when you want to build a 3D model from surfaces, orientations and stratigraphic pile, and script it.
+Python library for implicit 3D structural geological modelling, with uncertainty analysis. The standard open-source option when you want to build a 3D model from surfaces, orientations and stratigraphic pile, and script it. Latest stable release 2026.0.3 (June 2026); the 2026.2.0a5 alpha is newer (Nov 2026).
 
 - License: EUPL-1.2
+- Install: `pip install gempy`
 - Get it: https://github.com/gempy-project/gempy
 
 ### pyvista-krige
