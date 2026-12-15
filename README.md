@@ -90,6 +90,14 @@ Python library for implicit 3D structural geological modelling, with uncertainty
 - License: EUPL-1.2
 - Get it: https://github.com/gempy-project/gempy
 
+### pyvista-krige
+Kriging on top of PyVista. Installing it adds a `krige` accessor to every PyVista dataset and plotter, so samples held as point data can be kriged onto a grid, image or surface without leaving PyVista. It wraps PyKrige's ordinary and universal kriging in 2D and 3D and adds drift terms, directional and anisotropic variograms, k-fold and leave-one-out scoring, kriging variance and exceedance probability, cell declustering, conditional simulation, and a variogram slider that re-kriges a coarse preview as you tune it. Prediction runs in memory-bounded chunks. Young project: v0.1.0 is its only release on PyPI so far (Nov 2026).
+
+- License: MIT
+- Install: `pip install pyvista-krige` (Python 3.11+); `pip install "pyvista-krige[all]"` adds GSTools models and regression/classification kriging
+- Source: https://github.com/kleongf/pyvista-krige
+- Author: Kevin Fong
+
 ---
 
 ## Remote sensing, mapping and geophysics extras
